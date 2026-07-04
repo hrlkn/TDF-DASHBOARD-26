@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Tour Dashboard</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+.card {
+  background: #222;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+button {
+  padding: 10px;
+  margin: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🚴 Tour Dashboard</h1>
+
+<div>
+  <button onclick="loadStage(1)">Etappe 1</button>
+  <button onclick="loadStage(2)">Etappe 2</button>
+</div>
+
+<div id="content"></div>
+
+<script>
+const data = {
+  1: {
+    stage: 1,
+    route: "Florenz > Rimini",
+    gc: [
+      "1. Pogacar",
+      "2. Vingegaard +0:08",
+      "3. Evenepoel +0:12"
+    ],
+    sprint: "Philipsen",
+    mountain: "Carapaz"
+  },
+  2: {
+    stage: 2,
+    route: "Cesenatico > Bologna",
+    gc: [
+      "1. Pogacar",
+      "2. Vingegaard +0:05",
+      "3. Roglic +0:20"
+    ],
+    sprint: "Groenewegen",
+    mountain: "Hindley"
+  }
+};
+
+function loadStage(n) {
+  const d = data[n];
+
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <h2>Etappe ${d.stage}</h2>
+      <p>${d.route}</p>
+    </div>
+
+    <div class="card">
+      <h3>🟡 Gesamtwertung</h3>
+      ${d.gc.map(x => `<p>${x}</p>`).join("")}
+    </div>
+
+    <div class="card">
+      <h3>🟢 Sprint</h3>
+      <p>${d.sprint}</p>
+    </div>
+
+    <div class="card">
+      <h3>🔴 Berg</h3>
+      <p>${d.mountain}</p>
+    </div>
+  `;
+}
+
+loadStage(1);
+</script>
+
+</body>
+</html>
